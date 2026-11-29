@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <Container className="flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
+    <Container className="flex min-h-[60svh] flex-col items-center justify-center py-24 text-center">
       <p className="text-sm font-bold uppercase tracking-widest text-brand-300">Error 404</p>
       <h1 className="mt-4 max-w-md text-balance text-3xl font-bold tracking-tight text-strong sm:text-4xl">
         No encontramos lo que buscas

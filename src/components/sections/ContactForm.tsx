@@ -33,7 +33,7 @@ const initialState: FormState = {
 type FieldErrors = Partial<Record<"name" | "email" | "message" | "privacy", string>>;
 
 const inputClasses =
-  "w-full rounded-xl border border-line bg-card-strong px-4 py-3 text-[15px] text-strong placeholder:text-faint transition-colors focus:border-brand-400 focus:outline-none";
+  "w-full rounded-xl border border-line bg-card-strong px-4 py-3 text-base text-strong placeholder:text-faint transition-colors focus:border-brand-400 focus:outline-none";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return (

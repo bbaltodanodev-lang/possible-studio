@@ -95,7 +95,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                   {section.paragraphs.map((paragraph, paragraphIndex) => (
                     <p
                       key={`${section.id}-p-${paragraphIndex}`}
-                      className="text-pretty text-[15px] leading-relaxed text-slate-300"
+                      className="text-pretty break-words text-[15px] leading-relaxed text-slate-300"
                     >
                       {paragraph}
                     </p>
@@ -106,7 +106,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                     {section.points.map((point, pointIndex) => (
                       <li key={`${section.id}-i-${pointIndex}`} className="flex gap-3">
                         <IconCheck className="mt-0.5 size-4 shrink-0 text-brand-300" />
-                        <span className="text-pretty text-[15px] leading-relaxed text-slate-300">
+                        <span className="text-pretty break-words text-[15px] leading-relaxed text-slate-300">
                           {point}
                         </span>
                       </li>

@@ -32,11 +32,11 @@ export function ContactSection() {
                   <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-300">
                     <IconMail className="size-5" />
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-xs font-medium uppercase tracking-wider text-faint">
                       {t.contact.email}
                     </span>
-                    <span className="text-[15px] font-semibold text-strong">{siteConfig.email}</span>
+                    <span translate="no" className="break-words text-[15px] font-semibold text-strong">{siteConfig.email}</span>
                   </span>
                 </a>
               </li>
