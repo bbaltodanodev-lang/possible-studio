@@ -60,7 +60,7 @@ export function SolutionsSection() {
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-body">{item.description}</p>
                   <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition-colors duration-300 group-hover:text-brand-200">
-                    {item.cta}
+                    <span>{item.cta}</span>
                     <DynamicIcon
                       name="arrowRight"
                       className="size-4 transition-transform duration-300 group-hover:translate-x-1"

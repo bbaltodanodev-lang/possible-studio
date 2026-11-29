@@ -23,7 +23,7 @@ export function SystemsPricing() {
             {t.systemsPricing.title}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-body sm:text-lg">
-            {t.systemsPricing.description}{" "}
+            <span>{t.systemsPricing.description}</span>{" "}
             <span className="text-white">{t.systemsPricing.descriptionEm}</span>.
           </p>
         </div>
@@ -54,7 +54,7 @@ export function SystemsPricing() {
                     {custom ? (
                       <span className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold tracking-wide", styles.customBadge)}>
                         <DynamicIcon name="zap" className="size-3.5 shrink-0" />
-                        {enhancements.customBadge}
+                        <span>{enhancements.customBadge}</span>
                       </span>
                     ) : highlight ? (
                       <span className="rounded-full bg-brand-gradient px-3 py-1 text-xs font-bold text-white">
@@ -78,7 +78,7 @@ export function SystemsPricing() {
                   <div className="mt-5 flex items-center gap-2 rounded-xl border border-white/8 bg-white/5 px-4 py-2.5">
                     <DynamicIcon name="clock" className="size-4 text-neon-blue" />
                     <span className="text-sm font-medium text-body">
-                      {t.systemsPricing.deliveryLabel}
+                      <span>{t.systemsPricing.deliveryLabel}</span>
                       <span className="font-bold text-white">{tier.delivery}</span>
                     </span>
                   </div>
@@ -108,9 +108,11 @@ export function SystemsPricing() {
                     className={cn("w-full justify-center", custom && styles.customCta)}
                     variant={highlight || custom ? "primary" : "secondary"}
                   >
-                    {tier.id === "personalizado"
-                      ? t.systemsPricing.ctaPersonalizado
-                      : t.systemsPricing.ctaInteresa}
+                    <span>
+                      {tier.id === "personalizado"
+                        ? t.systemsPricing.ctaPersonalizado
+                        : t.systemsPricing.ctaInteresa}
+                    </span>
                     {custom && <DynamicIcon name="arrowRight" className="size-4 shrink-0" />}
                   </Button>
                 </div>
@@ -129,14 +131,14 @@ export function SystemsPricing() {
                 <span className="grid size-5 shrink-0 place-items-center rounded-full bg-neon-blue/15 text-neon-blue">
                   <DynamicIcon name={item.icon} className="size-3" />
                 </span>
-                {item.text}
+                <span>{item.text}</span>
               </div>
             ))}
           </div>
         </div>
 
         <p className="mt-8 text-center text-sm text-faint">
-          {t.systemsPricing.note}{" "}
+          <span>{t.systemsPricing.note}</span>{" "}
           <a
             href="#contacto"
             className="text-brand-300 underline decoration-brand-300/40 underline-offset-2 hover:text-brand-200"

@@ -12,7 +12,7 @@ interface LogoProps {
 
 export function Logo({ className, compact = false, hero = false, priority = true }: LogoProps) {
   return (
-    <span className={cn("inline-flex items-center", className)}>
+    <span translate="no" className={cn("inline-flex items-center", className)}>
       <Image
         src="/brand/possible-logo.png"
         alt="Possible"

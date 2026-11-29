@@ -61,7 +61,7 @@ export function SupportService() {
             >
               <h4 className="text-base font-semibold text-brand-300">{plan.name}</h4>
               <p className="mt-3 text-2xl font-bold text-white">
-                {plan.price}{plan.cadence ? <span className="text-sm font-medium text-faint"> {plan.cadence}</span> : null}
+                <span>{plan.price}</span>{plan.cadence ? <span className="text-sm font-medium text-faint">{` ${plan.cadence}`}</span> : null}
               </p>
               <p className={plan.id === "integral" ? "mt-3 text-sm font-semibold leading-relaxed text-white" : "mt-3 text-sm leading-relaxed text-body"}>
                 {plan.description}
@@ -85,7 +85,7 @@ export function SupportService() {
           rel={hasWhatsApp ? "noopener noreferrer" : undefined}
           className="shrink-0"
         >
-          {content.contactCta}
+          <span>{content.contactCta}</span>
           <DynamicIcon name={hasWhatsApp ? "whatsapp" : "arrowRight"} className="size-4" />
         </Button>
       </div>

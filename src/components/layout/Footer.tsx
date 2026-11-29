@@ -107,7 +107,7 @@ export function Footer() {
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-300 transition-colors group-hover:bg-brand-tint-strong">
                     <IconMail className="size-4" />
                   </span>
-                  <span className="min-w-0 break-words pt-2">{siteConfig.email}</span>
+                  <span translate="no" className="min-w-0 break-words pt-2">{siteConfig.email}</span>
                 </a>
               </li>
 
@@ -187,25 +187,27 @@ export function Footer() {
         <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl space-y-1 text-xs leading-relaxed text-faint">
             <p>
-              © {new Date().getFullYear()} {siteConfig.legalName}. {t.footer.rights}
+              © {new Date().getFullYear()} <span translate="no">{siteConfig.legalName}</span>. <span>{t.footer.rights}</span>
             </p>
             <p>
-              {t.footer.founder}{" "}
+              <span>{t.footer.founder}</span>{" "}
               <a
                 href={siteConfig.founder.url}
                 rel="author"
+                translate="no"
                 className="inline-flex min-h-6 items-center text-slate-300 underline-offset-4 transition-colors hover:text-brand-200 hover:underline"
               >
                 {siteConfig.founder.name}
               </a>
             </p>
             <p>
-              {t.footer.related}{" "}
+              <span>{t.footer.related}</span>{" "}
               {siteConfig.relatedSites.map((site, index) => (
                 <span key={site.url}>
                   {index > 0 ? ", " : null}
                   <a
                     href={site.url}
+                    translate="no"
                     className="inline-flex min-h-6 items-center text-slate-300 underline-offset-4 transition-colors hover:text-brand-200 hover:underline"
                   >
                     {site.name}

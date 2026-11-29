@@ -48,7 +48,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
             {doc.intro}
           </p>
           <p className="mt-5 text-sm text-faint">
-            {doc.updatedLabel} <time dateTime={doc.updatedIso}>{doc.updated}</time>
+            <span>{doc.updatedLabel}</span> <time dateTime={doc.updatedIso}>{doc.updated}</time>
           </p>
         </header>
 
@@ -89,7 +89,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                   <span className="mr-2 font-mono text-sm font-semibold text-brand-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  {section.heading}
+                  <span>{section.heading}</span>
                 </h2>
                 <div className="mt-4 space-y-4">
                   {section.paragraphs.map((paragraph, paragraphIndex) => (
@@ -131,7 +131,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                     className="inline-flex items-center gap-2 break-all text-body transition-colors hover:text-brand-200"
                   >
                     <IconMail className="size-4 shrink-0 text-faint" />
-                    {siteConfig.email}
+                    <span translate="no">{siteConfig.email}</span>
                   </a>
                 </li>
                 {siteConfig.whatsappNumber ? (
@@ -160,7 +160,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
             </section>
 
             <p className="text-sm text-faint">
-              {doc.alsoLabel}{" "}
+              <span>{doc.alsoLabel}</span>{" "}
               <Link
                 href={otherHref}
                 className="font-semibold text-brand-300 underline-offset-4 transition-colors hover:text-brand-200 hover:underline"

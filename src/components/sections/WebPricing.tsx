@@ -21,7 +21,7 @@ export function WebPricing() {
             {t.webPricing.title}
           </h2>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-body sm:text-lg">
-            {t.webPricing.description}{" "}
+            <span>{t.webPricing.description}</span>{" "}
             <span className="text-white">{t.webPricing.descriptionEm}</span>.
           </p>
         </div>
@@ -68,7 +68,7 @@ export function WebPricing() {
                   <div className="mt-5 flex items-center gap-2 rounded-xl border border-white/8 bg-white/5 px-4 py-2.5">
                     <DynamicIcon name="clock" className={cn("size-4", custom ? "text-neon-blue" : "text-brand-300")} />
                     <span className="text-sm font-medium text-body">
-                      {t.webPricing.deliveryLabel}
+                      <span>{t.webPricing.deliveryLabel}</span>
                       <span className="font-bold text-white">{tier.delivery}</span>
                     </span>
                   </div>
@@ -87,7 +87,7 @@ export function WebPricing() {
                       >
                         <DynamicIcon name={f.icon} className="size-3.5" />
                       </span>
-                      {f.label}
+                      <span>{f.label}</span>
                     </li>
                   ))}
                 </ul>
@@ -98,9 +98,11 @@ export function WebPricing() {
                     className={cn("w-full justify-center", custom && styles.customCta)}
                     variant={highlight || custom ? "primary" : "secondary"}
                   >
-                    {tier.id === "avanzada"
-                      ? t.webPricing.ctaPersonalizado
-                      : t.webPricing.ctaInteresa}
+                    <span>
+                      {tier.id === "avanzada"
+                        ? t.webPricing.ctaPersonalizado
+                        : t.webPricing.ctaInteresa}
+                    </span>
                     {custom && <DynamicIcon name="arrowRight" className="size-4 shrink-0" />}
                   </Button>
                 </div>
@@ -136,14 +138,14 @@ export function WebPricing() {
                 >
                   <DynamicIcon name={item.icon} className="size-3" />
                 </span>
-                {item.text}
+                <span>{item.text}</span>
               </div>
             ))}
           </div>
         </div>
 
         <p className="mt-8 text-center text-sm text-faint">
-          {t.webPricing.note}{" "}
+          <span>{t.webPricing.note}</span>{" "}
           <a
             href="#contacto"
             className="text-brand-300 underline decoration-brand-300/40 underline-offset-2 hover:text-brand-200"

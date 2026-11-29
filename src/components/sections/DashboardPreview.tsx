@@ -26,7 +26,7 @@ function StatCard({
           trend === "up" ? "text-emerald-400" : "text-rose-400",
         )}
       >
-        {trend === "up" ? "▲" : "▼"} {change}
+        {`${trend === "up" ? "▲" : "▼"} ${change}`}
       </span>
     </div>
   );

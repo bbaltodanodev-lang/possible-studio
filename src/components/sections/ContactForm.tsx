@@ -153,18 +153,18 @@ export function ContactForm() {
         <div>
           <h3 className="text-lg font-bold text-strong">{t.contact.form.successTitle}</h3>
           <p className="mt-1.5 max-w-sm text-sm leading-relaxed text-body">
-            {t.contact.form.successText}
+            <span>{t.contact.form.successText}</span>
             {!endpoint && !siteConfig.whatsappNumber ? (
               <>
-                {" "}{t.contact.form.successMailFallback}{" "}
-                <a href={`mailto:${siteConfig.email}`} className="font-semibold text-brand-300 underline">
+                {" "}<span>{t.contact.form.successMailFallback}</span>{" "}
+                <a href={`mailto:${siteConfig.email}`} translate="no" className="font-semibold text-brand-300 underline">
                   {siteConfig.email}
                 </a>
                 .
               </>
             ) : null}
             {!endpoint && siteConfig.whatsappNumber ? (
-              <> {t.contact.form.successWhatsappFallback}</>
+              <> <span>{t.contact.form.successWhatsappFallback}</span></>
             ) : null}
           </p>
         </div>
@@ -187,7 +187,7 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-nombre" className="mb-1.5 block text-sm font-medium text-body">
-            {t.contact.form.name} <span className="text-rose-500">*</span>
+            <span>{t.contact.form.name}</span> <span className="text-rose-500">*</span>
           </label>
           <input
             id="contact-nombre"
@@ -225,7 +225,7 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium text-body">
-            {t.contact.form.email} <span className="text-rose-500">*</span>
+            <span>{t.contact.form.email}</span> <span className="text-rose-500">*</span>
           </label>
           <input
             id="contact-email"
@@ -281,7 +281,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="contact-mensaje" className="mb-1.5 block text-sm font-medium text-body">
-          {t.contact.form.message} <span className="text-rose-500">*</span>
+          <span>{t.contact.form.message}</span> <span className="text-rose-500">*</span>
         </label>
         <textarea
           id="contact-mensaje"
@@ -319,10 +319,10 @@ export function ContactForm() {
       <div className="space-y-3 text-sm leading-relaxed text-body">
         <label className="flex items-start gap-3" htmlFor="contact-privacy">
           <input id="contact-privacy" type="checkbox" required checked={consent} aria-invalid={Boolean(errors.privacy)} aria-describedby={errors.privacy ? "error-privacy" : undefined} onChange={(event) => { setConsent(event.target.checked); setErrors((prev) => ({ ...prev, privacy: undefined })); }} className="mt-1 size-4 shrink-0 accent-brand-400" />
-          <span>{legal.consent} <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">{legal.privacy}</a>.</span>
+          <span><span>{legal.consent}</span> <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">{legal.privacy}</a>.</span>
         </label>
         {errors.privacy && <FieldError id="error-privacy" message={errors.privacy} />}
-        <p>{legal.quote} <a href="/terminos" className="text-brand-300 underline">{legal.terms}</a>.</p>
+        <p><span>{legal.quote}</span> <a href="/terminos" className="text-brand-300 underline">{legal.terms}</a>.</p>
       </div>
       <button
         type="submit"

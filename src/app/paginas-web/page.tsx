@@ -28,11 +28,11 @@ export default function PaginasWebPage() {
               {t.pages.heroTitle}
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-body sm:text-lg">
-              {t.pages.heroBeforeStrong}
+              <span>{t.pages.heroBeforeStrong}</span>
               <span className="font-semibold text-white">{t.pages.heroStrong1}</span>
-              {t.pages.heroMidStrong}
+              <span>{t.pages.heroMidStrong}</span>
               <span className="font-semibold text-white">{t.pages.heroStrong2}</span>
-              {t.pages.heroAfterStrong}
+              <span>{t.pages.heroAfterStrong}</span>
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-2">
@@ -42,7 +42,7 @@ export default function PaginasWebPage() {
                   className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-card px-4 py-2 text-sm font-medium text-body"
                 >
                   <DynamicIcon name={chip.icon} className="size-4 text-neon-pink" />
-                  {chip.label}
+                  <span>{chip.label}</span>
                 </span>
               ))}
             </div>

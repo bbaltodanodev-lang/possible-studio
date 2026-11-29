@@ -54,7 +54,7 @@ export function PlanTiers({ id, tiers, labels }: { id: string; tiers: readonly P
                 {custom ? (
                   <span className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-bold tracking-wide", styles.customBadge)}>
                     <DynamicIcon name="zap" className="size-3.5 shrink-0" />
-                    {labels.customBadge}
+                    <span>{labels.customBadge}</span>
                   </span>
                 ) : highlight ? (
                   <span className="rounded-full bg-brand-gradient px-3 py-1 text-xs font-bold text-white">{labels.mostPopular}</span>
@@ -74,7 +74,7 @@ export function PlanTiers({ id, tiers, labels }: { id: string; tiers: readonly P
               <div className="mt-5 flex items-center gap-2 rounded-xl border border-white/8 bg-white/5 px-4 py-2.5">
                 <DynamicIcon name="clock" className="size-4 text-neon-blue" />
                 <span className="text-sm font-medium text-body">
-                  {labels.deliveryLabel}
+                  <span>{labels.deliveryLabel}</span>
                   <span className="font-bold text-white">{tier.delivery}</span>
                 </span>
               </div>
@@ -104,7 +104,7 @@ export function PlanTiers({ id, tiers, labels }: { id: string; tiers: readonly P
                 className={cn("w-full justify-center", custom && styles.customCta)}
                 variant={highlight || custom ? "primary" : "secondary"}
               >
-                {custom ? labels.ctaPersonalizado : labels.ctaInteresa}
+                <span>{custom ? labels.ctaPersonalizado : labels.ctaInteresa}</span>
                 {custom && <DynamicIcon name="arrowRight" className="size-4 shrink-0" />}
               </Button>
             </div>

@@ -109,7 +109,7 @@ export function ProjectCard({ projectId }: { projectId: string }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition-colors hover:text-brand-200"
             >
-              {t.projects.viewProject}
+              <span>{t.projects.viewProject}</span>
               <IconExternalLink className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </a>
           </div>

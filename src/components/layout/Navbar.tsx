@@ -140,7 +140,7 @@ export function Navbar() {
                   : "text-body hover:bg-white/5 hover:text-strong",
               )}
             >
-              {t.nav.services}
+              <span>{t.nav.services}</span>
               <IconChevronDown
                 className={cn("size-4 opacity-70 transition-transform", servicesOpen && "rotate-180")}
               />
