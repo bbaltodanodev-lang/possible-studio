@@ -36,13 +36,28 @@ export function Navbar() {
   const [spy, setSpy] = useState<SpyKey>("home");
   const servicesRef = useRef<HTMLLIElement>(null);
 
+  const headerRef = useRef<HTMLElement>(null);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsOpen(false);
     };
+    // Tocar fuera del encabezado cierra el menú.
+    const onPointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    // Con el menú abierto el fondo no se desplaza (también en iPhone).
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      root.style.overflow = previousOverflow;
+    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -65,16 +80,16 @@ export function Navbar() {
 
   useEffect(() => {
     if (!servicesOpen) return;
-    const onClickOutside = (event: MouseEvent) => {
+    const onClickOutside = (event: PointerEvent) => {
       if (!servicesRef.current?.contains(event.target as Node)) setServicesOpen(false);
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setServicesOpen(false);
     };
-    document.addEventListener("mousedown", onClickOutside);
+    document.addEventListener("pointerdown", onClickOutside);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("mousedown", onClickOutside);
+      document.removeEventListener("pointerdown", onClickOutside);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [servicesOpen]);
@@ -103,12 +118,12 @@ export function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
+    <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
       <nav
         aria-label="Principal"
         className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
       >
-        <Link href="/" className="rounded-lg" aria-label="Possible – Home">
+        <Link href="/" className="tap-area rounded-lg" aria-label="Possible – Home">
           <Logo />
         </Link>
 
@@ -118,7 +133,7 @@ export function Navbar() {
               href="/"
               aria-current={activeKey === "home" ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                "tap-area rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                 activeKey === "home"
                   ? "bg-white/5 text-brand-gradient"
                   : "text-body hover:bg-white/5 hover:text-strong",
@@ -134,7 +149,7 @@ export function Navbar() {
               aria-haspopup="true"
               onClick={() => setServicesOpen((open) => !open)}
               className={cn(
-                "flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                "tap-area flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                 servicesActive
                   ? "bg-white/5 text-brand-gradient"
                   : "text-body hover:bg-white/5 hover:text-strong",
@@ -149,7 +164,7 @@ export function Navbar() {
               role="menu"
               aria-label={t.nav.services}
               className={cn(
-                "absolute left-0 top-full mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-page p-1.5 shadow-2xl transition-[opacity,transform] duration-150",
+                "absolute left-0 top-full z-10 mt-2 w-56 overflow-hidden rounded-2xl border border-line bg-page p-1.5 shadow-2xl transition-[opacity,transform] duration-150",
                 servicesOpen
                   ? "pointer-events-auto opacity-100"
                   : "pointer-events-none translate-y-1 opacity-0",
@@ -165,7 +180,7 @@ export function Navbar() {
                     aria-current={isActive ? "page" : undefined}
                     onClick={() => setServicesOpen(false)}
                     className={cn(
-                      "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                      "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors pointer-coarse:py-3",
                       item.key === "soporte"
                         ? "text-brand-gradient"
                         : isActive
@@ -184,7 +199,7 @@ export function Navbar() {
               href="/#proyectos"
               aria-current={activeKey === "proyectos" ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                "tap-area rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                 activeKey === "proyectos"
                   ? "bg-white/5 text-brand-gradient"
                   : "text-body hover:bg-white/5 hover:text-strong",
@@ -198,7 +213,7 @@ export function Navbar() {
               href="/#contacto"
               aria-current={activeKey === "contacto" ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                "tap-area rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
                 activeKey === "contacto"
                   ? "bg-white/5 text-brand-gradient"
                   : "text-body hover:bg-white/5 hover:text-strong",
@@ -220,7 +235,7 @@ export function Navbar() {
           <LanguageSwitcher />
           <button
             type="button"
-            className="grid size-10 place-items-center rounded-xl text-strong transition-colors hover:bg-white/5"
+            className="tap-area grid size-10 shrink-0 place-items-center rounded-xl text-strong transition-colors hover:bg-white/5"
             onClick={() => setIsOpen((open) => !open)}
             aria-expanded={isOpen}
             aria-controls="menu-movil"
@@ -234,8 +249,12 @@ export function Navbar() {
       <div
         id="menu-movil"
         className={cn(
-          "overflow-hidden border-line transition-[max-height,opacity] duration-200 ease-out lg:hidden",
-          isOpen ? "max-h-96 border-b bg-page" : "max-h-0 opacity-0",
+          "overflow-hidden border-line transition-[max-height,opacity,visibility] duration-200 ease-out lg:hidden",
+          // Abierto: alto de la pantalla menos el encabezado, con desplazamiento propio, para que
+          // ningún enlace quede cortado. Cerrado: invisible, así no recibe foco ni toques.
+          isOpen
+            ? "visible max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-b bg-page"
+            : "invisible max-h-0 opacity-0",
         )}
       >
         <ul className="space-y-1 px-5 pb-5 pt-2">
@@ -273,7 +292,7 @@ export function Navbar() {
                       onClick={() => setIsOpen(false)}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "block rounded-xl px-4 py-2.5 text-[15px] font-medium transition-colors",
+                        "block rounded-xl px-4 py-3 text-[15px] font-medium transition-colors",
                         item.key === "soporte"
                           ? "text-brand-gradient"
                           : isActive
