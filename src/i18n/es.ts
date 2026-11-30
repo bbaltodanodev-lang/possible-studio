@@ -1,6 +1,6 @@
 export const es = {
   nav: {
-    home: "Hogar",
+    home: "Inicio",
     services: "Servicios",
     pos: "Sistemas POS",
     systems: "Sistemas empresariales",

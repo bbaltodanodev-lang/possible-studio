@@ -5,8 +5,9 @@ export const siteConfig = {
   name: "Possible Studio",
   legalName: "Possible Studio",
   tagline: "Tu propia web no debería ser difícil ni cara. En Possible, hacer crecer tu negocio sí es posible.",
-  // "Possible CR" es otra web (possible-cr.vercel.app): no se usa como nombre de este estudio.
-  alternateName: ["Possible", "Possible Studio Costa Rica"],
+  // "Possible" y "Possible CR" son el nombre de la marca madre (possible-cr.vercel.app):
+  // no se usan como nombre de este estudio, para que Google no mezcle las dos webs.
+  alternateName: ["Possible Studio Costa Rica"],
   url: (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/$/, ""),
   founder: {
     name: "Bernal Baltodano",
@@ -52,7 +53,8 @@ export const siteConfig = {
     { name: "Possible Voice", url: "https://possiblevoice-app.vercel.app/" },
   ],
   /** Web de la marca Possible (Possible CR), de la que este estudio forma parte. */
-  parentSite: { name: "Possible", alternateName: ["Possible CR"], url: "https://possible-cr.vercel.app/" },
+  // Mismo @id que el JSON-LD de possible-cr.vercel.app, para que Google una las dos organizaciones.
+  parentSite: { name: "Possible", alternateName: ["Possible CR"], url: "https://possible-cr.vercel.app/", id: "https://possible-cr.vercel.app/#organization" },
   /** App de Possible Voice: mismo @id que el JSON-LD de su web. */
   voiceApp: { name: "Possible Voice", url: "https://possiblevoice-app.vercel.app/", id: "https://possiblevoice-app.vercel.app/#organization" },
 } as const;

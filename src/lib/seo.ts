@@ -81,6 +81,7 @@ export function organizationSchema() {
     // Possible (possible-cr.vercel.app) es la marca madre; Possible Voice es su app.
     parentOrganization: {
       "@type": "Organization",
+      "@id": siteConfig.parentSite.id,
       name: siteConfig.parentSite.name,
       alternateName: [...siteConfig.parentSite.alternateName],
       url: siteConfig.parentSite.url,
