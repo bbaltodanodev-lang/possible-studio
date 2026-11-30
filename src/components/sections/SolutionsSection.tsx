@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/i18n/provider";
 import { Container } from "@/components/ui/Container";
 import { DynamicIcon } from "@/components/ui/Icons";
+import { defaultMetadata } from "@/data/site";
 
 const links: Record<string, string> = {
   sistemas: "/sistemas",
@@ -15,17 +16,18 @@ const links: Record<string, string> = {
 };
 
 export function SolutionsSection() {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section id="soluciones" className="relative bg-black py-20 sm:py-24">
       <Container>
         <div className="mx-auto max-w-5xl text-center">
-          <h1>
-            <span className="block text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              {t.solutions.titleTop}
-            </span>
+          <h1 className="text-balance text-sm font-semibold tracking-wide text-brand-300 sm:text-base">
+            {defaultMetadata.h1[lang]}
           </h1>
+          <p className="mt-4 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            {t.solutions.titleTop}
+          </p>
           <p className="mt-2 text-pretty text-3xl font-bold tracking-tight text-slate-300 sm:text-4xl lg:whitespace-nowrap">
             <span className="tracking-wide">{t.solutions.titleBottom}</span>
           </p>

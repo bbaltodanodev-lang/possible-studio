@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/sections/LegalDocument";
 import { legalMeta } from "@/data/legal";
-import { pageMetadata } from "@/lib/seo";
+import { jsonLdScript, legalPageSchema, pageMetadata } from "@/lib/seo";
 
 const meta = legalMeta.privacy;
 
@@ -13,5 +13,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function PrivacidadPage() {
-  return <LegalDocument documentKey="privacy" />;
+  return (
+    <>
+      <LegalDocument documentKey="privacy" />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(legalPageSchema(meta)) }} />
+    </>
+  );
 }

@@ -46,7 +46,7 @@ export const servicePageSeo = {
  * Actualízala cuando cambie el contenido de la página: se publica como lastmod en el sitemap.
  */
 export const pageLastModified = {
-  "/": "2026-10-18",
+  "/": "2026-11-30",
   "/paginas-web": "2026-10-03",
   "/sistemas": "2026-10-03",
   "/pos": "2026-10-03",

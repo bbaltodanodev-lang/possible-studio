@@ -5,11 +5,19 @@ export const siteConfig = {
   name: "Possible Studio",
   legalName: "Possible Studio",
   tagline: "Tu propia web no debería ser difícil ni cara. En Possible, hacer crecer tu negocio sí es posible.",
-  alternateName: ["Possible Studio CR", "possible.cr", "Possible CR", "Possible Costa Rica"],
+  // "Possible CR" es otra web (possible-cr.vercel.app): no se usa como nombre de este estudio.
+  alternateName: ["Possible", "Possible Studio Costa Rica"],
   url: (process.env.NEXT_PUBLIC_SITE_URL || PRODUCTION_URL).replace(/\/$/, ""),
   founder: {
     name: "Bernal Baltodano",
     url: "https://bbaltodano-portafolio.vercel.app/",
+    // Mismo @id que el JSON-LD del portafolio, para que Google una a la persona en todas las webs.
+    id: "https://bbaltodano-portafolio.vercel.app/#bernal-baltodano",
+    sameAs: [
+      "https://bbaltodano-portafolio.vercel.app/",
+      "https://github.com/bbaltodanodev-lang",
+      "https://www.linkedin.com/in/bernal-baltodano",
+    ],
   },
 
   // --- Contacto ------------------------------------------------------------
@@ -40,13 +48,20 @@ export const siteConfig = {
 
   // --- Otras webs del dueño ----------------------------------------------------
   relatedSites: [
+    { name: "Possible CR", url: "https://possible-cr.vercel.app/" },
     { name: "Possible Voice", url: "https://possiblevoice-app.vercel.app/" },
   ],
+  /** Web de la marca Possible (Possible CR), de la que este estudio forma parte. */
+  parentSite: { name: "Possible", alternateName: ["Possible CR"], url: "https://possible-cr.vercel.app/" },
+  /** App de Possible Voice: mismo @id que el JSON-LD de su web. */
+  voiceApp: { name: "Possible Voice", url: "https://possiblevoice-app.vercel.app/", id: "https://possiblevoice-app.vercel.app/#organization" },
 } as const;
 
 export const defaultMetadata = {
-  title: "Possible Studio CR | Páginas web, apps y sistemas en Costa Rica",
+  title: "Possible Studio | Páginas web, apps y sistemas en Costa Rica",
   description:
-    "Possible Studio (possible.cr) es el estudio de software de Costa Rica que crea páginas web profesionales, apps móviles como Possible Voice, sistemas, CRM, POS y automatización de WhatsApp para negocios.",
-  keywords: ["Possible Studio", "Possible Studio CR", "possible.cr", "Possible", "Possible Voice", "Possible Costa Rica", "Possible CR", "páginas web Costa Rica", "apps móviles Costa Rica", "CRM Costa Rica", "sistema POS Costa Rica", "automatización WhatsApp Costa Rica", "crear página web", "página web profesional", "diseño web Costa Rica", "desarrollo web para negocios", "comprar página web", "sitio web para empresas", "sistemas web empresariales"],
+    "Possible Studio crea páginas web, sistemas, CRM, POS, apps móviles y automatización de WhatsApp para negocios en Costa Rica. Cotiza sin compromiso.",
+  /** Texto del H1 de la portada (la marca primero, para las búsquedas de "Possible Studio"). */
+  h1: { es: "Possible Studio: páginas web, apps y sistemas para negocios en Costa Rica", en: "Possible Studio: websites, apps and business systems in Costa Rica" },
+  keywords: ["Possible Studio", "Possible Studio Costa Rica", "Possible", "páginas web Costa Rica", "apps móviles Costa Rica", "CRM Costa Rica", "sistema POS Costa Rica", "automatización WhatsApp Costa Rica", "crear página web", "página web profesional", "diseño web Costa Rica", "desarrollo web para negocios", "comprar página web", "sitio web para empresas", "sistemas web empresariales"],
 } as const;

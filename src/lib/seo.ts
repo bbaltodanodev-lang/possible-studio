@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/data/site";
+import { siteConfig, defaultMetadata } from "@/data/site";
 import { servicePageSeo } from "@/data/seo";
 import { extraServices } from "@/data/extra-services";
 
@@ -41,6 +41,11 @@ export function pageMetadata({
   };
 }
 
+function founderNode() {
+  const { id, name, url, sameAs } = siteConfig.founder;
+  return { "@type": "Person", "@id": id, name, url, sameAs: [...sameAs] };
+}
+
 export function organizationSchema() {
   const socials = Object.values(siteConfig.social).filter(Boolean);
   return {
@@ -48,8 +53,8 @@ export function organizationSchema() {
     "@type": ["Organization", "ProfessionalService"],
     "@id": organizationId,
     name: siteConfig.name,
-    alternateName: siteConfig.alternateName,
-    url: siteConfig.url,
+    alternateName: [...siteConfig.alternateName],
+    url: `${siteConfig.url}/`,
     logo: {
       "@type": "ImageObject",
       url: `${siteConfig.url}/brand/possible-icon-512.png`,
@@ -60,6 +65,7 @@ export function organizationSchema() {
     description: siteConfig.tagline,
     email: siteConfig.email,
     telephone: siteConfig.phone,
+    address: { "@type": "PostalAddress", addressCountry: "CR" },
     areaServed,
     knowsAbout: [
       "Diseño de páginas web",
@@ -71,7 +77,20 @@ export function organizationSchema() {
       "Desarrollo de apps móviles",
       "Soporte y mantenimiento web",
     ],
-    founder: { "@type": "Person", name: siteConfig.founder.name, url: siteConfig.founder.url, sameAs: [siteConfig.founder.url] },
+    founder: founderNode(),
+    // Possible (possible-cr.vercel.app) es la marca madre; Possible Voice es su app.
+    parentOrganization: {
+      "@type": "Organization",
+      name: siteConfig.parentSite.name,
+      alternateName: [...siteConfig.parentSite.alternateName],
+      url: siteConfig.parentSite.url,
+    },
+    subOrganization: {
+      "@type": "Organization",
+      "@id": siteConfig.voiceApp.id,
+      name: siteConfig.voiceApp.name,
+      url: siteConfig.voiceApp.url,
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
@@ -91,9 +110,9 @@ export function websiteSchema() {
     "@id": websiteId,
     inLanguage: "es-CR",
     name: siteConfig.name,
-    alternateName: siteConfig.alternateName,
-    url: siteConfig.url,
-    description: siteConfig.tagline,
+    alternateName: [...siteConfig.alternateName],
+    url: `${siteConfig.url}/`,
+    description: defaultMetadata.description,
     publisher: { "@id": organizationId },
   };
 }
@@ -133,7 +152,8 @@ export function homeSchema() {
         "@type": "WebPage",
         "@id": url,
         url,
-        name: siteConfig.name,
+        name: defaultMetadata.title,
+        description: defaultMetadata.description,
         inLanguage: "es-CR",
         isPartOf: { "@id": websiteId },
         about: { "@id": organizationId },
@@ -157,6 +177,30 @@ export function servicePageSchema(path: keyof typeof servicePageSeo) {
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       serviceNode(path),
+      {
+        "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: siteConfig.name, item: `${siteConfig.url}/` },
+          { "@type": "ListItem", position: 2, name: title, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+/** Páginas legales: WebPage + migas de pan. */
+export function legalPageSchema({ title, description, path }: { title: string; description: string; path: string }) {
+  const url = `${siteConfig.url}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage", "@id": url, url, name: title, description,
+        inLanguage: "es-CR",
+        isPartOf: { "@id": websiteId },
+        publisher: { "@id": organizationId },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
       {
         "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
         itemListElement: [
