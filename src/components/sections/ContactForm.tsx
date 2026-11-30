@@ -318,7 +318,7 @@ export function ContactForm() {
 
       <div className="space-y-3 text-sm leading-relaxed text-body">
         <label className="flex items-start gap-3" htmlFor="contact-privacy">
-          <input id="contact-privacy" type="checkbox" required checked={consent} aria-invalid={Boolean(errors.privacy)} aria-describedby={errors.privacy ? "error-privacy" : undefined} onChange={(event) => { setConsent(event.target.checked); setErrors((prev) => ({ ...prev, privacy: undefined })); }} className="mt-1 size-4 shrink-0 accent-brand-400" />
+          <input id="contact-privacy" type="checkbox" required checked={consent} aria-invalid={Boolean(errors.privacy)} aria-describedby={errors.privacy ? "error-privacy" : undefined} onChange={(event) => { setConsent(event.target.checked); setErrors((prev) => ({ ...prev, privacy: undefined })); }} className="mt-1 size-4 shrink-0 accent-brand-400 pointer-coarse:mt-0 pointer-coarse:size-6" />
           <span><span>{legal.consent}</span> <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">{legal.privacy}</a>.</span>
         </label>
         {errors.privacy && <FieldError id="error-privacy" message={errors.privacy} />}

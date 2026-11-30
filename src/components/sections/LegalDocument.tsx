@@ -26,7 +26,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
         <nav aria-label={lang === "es" ? "Migas de pan" : "Breadcrumb"} className="mb-8">
           <ol className="flex flex-wrap items-center gap-2 text-xs text-faint">
             <li>
-              <Link href="/" className="rounded transition-colors hover:text-brand-200">
+              <Link href="/" className="tap-area rounded transition-colors hover:text-brand-200">
                 {t.nav.home}
               </Link>
             </li>
@@ -65,7 +65,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-slate-300 transition-colors hover:border-brand-400 hover:text-brand-200"
+                    className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm pointer-coarse:py-3 text-slate-300 transition-colors hover:border-brand-400 hover:text-brand-200"
                   >
                     {section.heading}
                   </a>
@@ -128,7 +128,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                 <li>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-2 break-all text-body transition-colors hover:text-brand-200"
+                    className="tap-area inline-flex items-center gap-2 break-all text-body transition-colors hover:text-brand-200"
                   >
                     <IconMail className="size-4 shrink-0 text-faint" />
                     <span translate="no">{siteConfig.email}</span>
@@ -141,7 +141,7 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t.whatsapp.aria}
-                      className="inline-flex items-center gap-2 text-body transition-colors hover:text-brand-200"
+                      className="tap-area inline-flex items-center gap-2 text-body transition-colors hover:text-brand-200"
                     >
                       <IconWhatsApp className="size-4 shrink-0 text-emerald-300" />
                       {siteConfig.phoneDisplay}

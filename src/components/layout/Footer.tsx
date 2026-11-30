@@ -17,7 +17,7 @@ const socialLinks = [
 ].filter((social) => social.href !== "");
 
 const columnTitleClass = "text-xs font-semibold uppercase tracking-[0.14em] text-white";
-const footerLinkClass = "inline-flex text-sm text-slate-300 transition-colors hover:text-brand-200";
+const footerLinkClass = "inline-flex items-center text-sm text-slate-300 transition-colors hover:text-brand-200 pointer-coarse:min-h-11 pointer-coarse:min-w-11";
 
 export function Footer() {
   const { t, lang } = useLanguage();
@@ -58,7 +58,7 @@ export function Footer() {
             <Link
               href="/"
               aria-label={t.footer.brandAria}
-              className="inline-flex items-center gap-3 rounded-xl"
+              className="tap-area inline-flex items-center gap-3 rounded-xl"
             >
               <Logo priority={false} />
             </Link>
@@ -70,7 +70,7 @@ export function Footer() {
           {/* Enlaces */}
           <nav aria-label={t.footer.navHeading} className="lg:col-span-2">
             <h2 className={columnTitleClass}>{t.footer.navHeading}</h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-3 pointer-coarse:space-y-0">
               {navItems.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={footerLinkClass}>
@@ -84,7 +84,7 @@ export function Footer() {
           {/* Servicios */}
           <nav aria-label={t.footer.servicesHeading} className="lg:col-span-3">
             <h2 className={columnTitleClass}>{t.footer.servicesHeading}</h2>
-            <ul className="mt-4 space-y-3">
+            <ul className="mt-4 space-y-3 pointer-coarse:space-y-0">
               {serviceItems.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={footerLinkClass}>
@@ -102,7 +102,7 @@ export function Footer() {
               <li>
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="group flex items-start gap-3 text-slate-300 transition-colors hover:text-brand-200"
+                  className="group flex items-start gap-3 text-slate-300 transition-colors hover:text-brand-200 pointer-coarse:min-h-11"
                 >
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-300 transition-colors group-hover:bg-brand-tint-strong">
                     <IconMail className="size-4" />
@@ -117,7 +117,7 @@ export function Footer() {
                     href={buildWhatsAppLink(siteConfig.whatsappNumber, t.whatsapp.message)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-brand-200"
+                    className="group flex items-center gap-3 text-slate-300 transition-colors hover:text-brand-200 pointer-coarse:min-h-11"
                   >
                     <span className="sr-only">WhatsApp: </span>
                     <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-300">
@@ -167,7 +167,7 @@ export function Footer() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={social.label}
-                        className="grid size-10 place-items-center rounded-full bg-card text-faint ring-1 ring-inset ring-line transition-colors hover:text-brand-200 hover:ring-line-strong"
+                        className="tap-area grid size-10 place-items-center rounded-full bg-card text-faint ring-1 ring-inset ring-line transition-colors hover:text-brand-200 hover:ring-line-strong"
                       >
                         <DynamicIcon
                           name={social.id === "x" ? "share" : social.id}

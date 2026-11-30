@@ -120,7 +120,7 @@ export function WebPricing() {
           </div>
           <a
             href="/soporte"
-            className="inline-flex shrink-0 self-center rounded-full bg-brand-gradient px-6 py-2.5 text-xs font-bold text-white shadow-[0_0_24px_rgba(239,10,185,0.2)] transition-transform hover:scale-[1.03] sm:self-auto"
+            className="inline-flex shrink-0 self-center rounded-full bg-brand-gradient px-6 py-2.5 text-xs pointer-coarse:py-3.5 font-bold text-white shadow-[0_0_24px_rgba(239,10,185,0.2)] transition-transform hover:scale-[1.03] sm:self-auto"
           >
             {t.webPricing.supportLink}
           </a>

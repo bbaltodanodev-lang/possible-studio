@@ -195,6 +195,37 @@ body {
   color: var(--color-strong);
 }
 
+/* Toques: sin la espera del doble toque para zoom en botones y enlaces. */
+a,
+button,
+input,
+select,
+textarea,
+label,
+summary,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Área para el dedo de al menos 44×44 px en pantallas táctiles sin mover el diseño:
+   un pseudo-elemento invisible y centrado agranda la zona que recibe el toque. */
+@utility tap-area {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+      z-index: 1;
+    }
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--color-neon-blue);
   outline-offset: 2px;

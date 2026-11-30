@@ -34,9 +34,14 @@
   animation: auraDrift 12s ease-in-out infinite alternate;
 }
 
-.customCard:hover,
 .customCard:focus-within {
   box-shadow: 0 0 65px -12px rgb(138 0 255 / 0.6), 0 20px 60px -28px rgb(239 10 185 / 0.38);
+}
+
+@media (hover: hover) {
+  .customCard:hover {
+    box-shadow: 0 0 65px -12px rgb(138 0 255 / 0.6), 0 20px 60px -28px rgb(239 10 185 / 0.38);
+  }
 }
 
 .customBadge {
@@ -83,8 +88,10 @@
   transition: transform 200ms ease;
 }
 
-.customCta:hover svg {
-  transform: translateX(3px);
+@media (hover: hover) {
+  .customCta:hover svg {
+    transform: translateX(3px);
+  }
 }
 
 @keyframes borderFlow {

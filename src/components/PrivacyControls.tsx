@@ -46,7 +46,7 @@ export function PrivacyControls() {
     {open && <section aria-labelledby="privacy-choice-title" className="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-2xl rounded-2xl border border-line bg-page p-5 text-strong shadow-2xl sm:p-6">
       <h2 id="privacy-choice-title" className="text-lg font-semibold">{text.title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-body">{text.text}</p>
-      <a href="/privacidad#cookies-y-tecnologias" className="mt-3 inline-block text-sm text-brand-300 underline">{text.policy}</a>
+      <a href="/privacidad#cookies-y-tecnologias" className="tap-area mt-3 inline-block text-sm text-brand-300 underline">{text.policy}</a>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={() => save(false)} className="rounded-full border border-line px-5 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-brand-300">{text.reject}</button>
         <button type="button" onClick={() => save(true)} className="rounded-full border border-line px-5 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-brand-300">{text.accept}</button>

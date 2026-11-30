@@ -77,7 +77,7 @@ export function ProjectCard({ projectId }: { projectId: string }) {
             }`}
           >
             <ProjectVisual project={project} altText={item?.name} />
-            {project.image && <button type="button" aria-label="Ampliar imagen" onPointerDown={(event) => event.stopPropagation()} onPointerUp={(event) => event.stopPropagation()} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setIsLightboxOpen(true); }} className="absolute right-3 top-3 z-20 grid size-10 place-items-center rounded-full bg-black/75 text-white shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-brand-gradient"><IconSearch className="size-5" /></button>}
+            {project.image && <button type="button" aria-label="Ampliar imagen" onPointerDown={(event) => event.stopPropagation()} onPointerUp={(event) => event.stopPropagation()} onClick={(event) => { event.preventDefault(); event.stopPropagation(); setIsLightboxOpen(true); }} className="absolute right-3 top-3 z-20 grid size-10 place-items-center pointer-coarse:size-11 rounded-full bg-black/75 text-white shadow-lg backdrop-blur-sm transition-all hover:scale-110 hover:bg-brand-gradient"><IconSearch className="size-5" /></button>}
           </div>
         </div>
       ) : null}
@@ -107,7 +107,7 @@ export function ProjectCard({ projectId }: { projectId: string }) {
               href={project.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition-colors hover:text-brand-200"
+              className="tap-area inline-flex items-center gap-1.5 text-sm font-semibold text-brand-300 transition-colors hover:text-brand-200"
             >
               <span>{t.projects.viewProject}</span>
               <IconExternalLink className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -115,7 +115,7 @@ export function ProjectCard({ projectId }: { projectId: string }) {
           </div>
         ) : null}
       </div>
-      {isLightboxOpen && project?.image && typeof document !== "undefined" && createPortal(<div role="dialog" aria-modal="true" aria-label={item?.name} className="fixed inset-0 z-[9999] grid touch-none place-items-center bg-black/90 p-4 backdrop-blur-sm" onPointerDown={(event) => event.stopPropagation()} onTouchMove={(event) => event.preventDefault()} onClick={() => setIsLightboxOpen(false)}><button type="button" aria-label="Cerrar imagen" onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); setIsLightboxOpen(false); }} onClick={(event) => { event.preventDefault(); event.stopPropagation(); }} className="absolute right-5 top-5 z-20 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-brand-gradient"><IconClose className="size-5" /></button><img src={project.image} alt={item?.name ?? project.name} className="max-h-[90dvh] max-w-[95vw] object-contain" onClick={(event) => event.stopPropagation()} /></div>, document.body)}
+      {isLightboxOpen && project?.image && typeof document !== "undefined" && createPortal(<div role="dialog" aria-modal="true" aria-label={item?.name} className="fixed inset-0 z-[9999] grid touch-none place-items-center bg-black/90 p-4 backdrop-blur-sm" onPointerDown={(event) => event.stopPropagation()} onClick={() => setIsLightboxOpen(false)}><button type="button" aria-label="Cerrar imagen" onPointerDown={(event) => { event.preventDefault(); event.stopPropagation(); setIsLightboxOpen(false); }} onClick={(event) => { event.preventDefault(); event.stopPropagation(); }} className="absolute right-5 top-5 z-20 grid size-11 place-items-center rounded-full bg-white/10 text-white hover:bg-brand-gradient"><IconClose className="size-5" /></button><img src={project.image} alt={item?.name ?? project.name} className="max-h-[90dvh] max-w-[95vw] object-contain" onClick={(event) => event.stopPropagation()} /></div>, document.body)}
     </article>
   );
 }
