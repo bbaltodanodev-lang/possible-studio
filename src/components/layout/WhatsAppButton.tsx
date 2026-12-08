@@ -16,7 +16,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.whatsapp.aria}
-      className="fixed bottom-5 right-5 z-40 grid size-14 place-items-center rounded-full bg-emerald-500 text-white shadow-float transition-transform duration-200 hover:scale-105"
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 grid size-14 place-items-center rounded-full bg-emerald-500 text-white shadow-float transition-transform duration-200 hover:scale-105"
     >
       <IconWhatsApp className="size-7" />
     </a>

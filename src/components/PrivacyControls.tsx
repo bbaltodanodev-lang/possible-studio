@@ -43,7 +43,7 @@ export function PrivacyControls() {
   }
   return <>
     {choice === true && <><GoogleAnalytics /><Analytics /><SpeedInsights /></>}
-    {open && <section aria-labelledby="privacy-choice-title" className="fixed inset-x-3 bottom-3 z-[80] mx-auto max-w-2xl rounded-2xl border border-line bg-page p-5 text-strong shadow-2xl sm:p-6">
+    {open && <section aria-labelledby="privacy-choice-title" className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-[80] mx-auto max-w-2xl rounded-2xl border border-line bg-page p-5 text-strong shadow-2xl sm:p-6">
       <h2 id="privacy-choice-title" className="text-lg font-semibold">{text.title}</h2>
       <p className="mt-2 text-sm leading-relaxed text-body">{text.text}</p>
       <a href="/privacidad#cookies-y-tecnologias" className="tap-area mt-3 inline-block text-sm text-brand-300 underline">{text.policy}</a>

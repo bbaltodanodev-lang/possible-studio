@@ -46,7 +46,7 @@ export function BackToTopButton() {
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={cn(
-        "fixed bottom-[5.5rem] right-5 z-40 grid size-12 place-items-center rounded-full",
+        "fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-[calc(1.25rem+env(safe-area-inset-right))] z-40 grid size-12 place-items-center rounded-full",
         "border border-line bg-card/90 text-strong shadow-float backdrop-blur-md",
         "transition-[opacity,transform,border-color,background-color,box-shadow] duration-300 ease-out",
         "hover:border-brand-400/60 hover:bg-card-strong hover:text-brand-200",
