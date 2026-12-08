@@ -49,10 +49,14 @@ export function ProjectCarousel() {
   const resumeAtRef = useRef(0);
   const suppressClickUntilRef = useRef(0);
   const paintRef = useRef<() => void>(() => {});
+  const startRef = useRef<() => void>(() => {});
+  const pauseRef = useRef<() => void>(() => {});
   const [dragging, setDragging] = useState(false);
 
   const postponeAutoplay = useCallback(() => {
     resumeAtRef.current = performance.now() + RESUME_DELAY;
+    // Detiene el avance automático en el punto donde va y lo reanuda después de la pausa.
+    pauseRef.current();
   }, []);
 
   useLayoutEffect(() => {
@@ -70,13 +74,23 @@ export function ProjectCarousel() {
     let frame = 0;
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const paint = () => {
+    // Avance automático: mientras nadie toca el carrusel lo mueve una animación del navegador
+    // (Web Animations sobre transform), que corre en el compositor y no ocupa el hilo principal.
+    // Antes era un requestAnimationFrame que pintaba cada cuadro: en un teléfono lento eso
+    // ocupaba casi todo el hilo principal mientras el carrusel estaba en pantalla y trababa los
+    // toques. Arrastrar, las flechas y la rueda siguen con el bucle de cuadros de abajo.
+    let autoplay: Animation | null = null;
+    let hiddenTimer = 0;
+    let wakeTimer = 0;
+    let fallbackAutoplay = false;
+
+    const translationFor = (position: number) => {
       const cycle = stepRef.current * count;
-      if (!cycle) return;
-      const offset = ((positionRef.current % cycle) + cycle) % cycle;
+      const offset = ((position % cycle) + cycle) % cycle;
       // Identical copies on both sides make wrapping invisible in either direction.
-      const translation = -cycle - offset;
-      track.style.transform = "translate3d(" + translation + "px, 0, 0)";
+      return -cycle - offset;
+    };
+    const updateHidden = (translation: number) => {
       cards.forEach((card, index) => {
         const left = index * stepRef.current + translation + padding;
         const hidden = left + cardWidth <= 0 || left >= viewportWidth;
@@ -87,9 +101,48 @@ export function ProjectCarousel() {
         }
       });
     };
+    const paint = () => {
+      if (!(stepRef.current * count)) return;
+      const translation = translationFor(positionRef.current);
+      track.style.transform = "translate3d(" + translation + "px, 0, 0)";
+      updateHidden(translation);
+    };
     paintRef.current = paint;
 
+    const autoplayPosition = (animation: Animation) =>
+      (Number(animation.currentTime ?? 0) / 1000) * AUTOPLAY_SPEED;
+    // Detiene el avance automático y deja la posición donde iba.
+    const stopAutoplay = () => {
+      fallbackAutoplay = false;
+      if (!autoplay) return;
+      positionRef.current = autoplayPosition(autoplay);
+      autoplay.cancel();
+      autoplay = null;
+      window.clearInterval(hiddenTimer);
+      paint();
+    };
+    const startAutoplay = () => {
+      const cycle = stepRef.current * count;
+      if (autoplay || !cycle) return true;
+      if (typeof track.animate !== "function") return false;
+      autoplay = track.animate(
+        [
+          { transform: "translate3d(" + -cycle + "px, 0, 0)" },
+          { transform: "translate3d(" + -2 * cycle + "px, 0, 0)" },
+        ],
+        { duration: (cycle / AUTOPLAY_SPEED) * 1000, iterations: Infinity, easing: "linear" },
+      );
+      const offset = ((positionRef.current % cycle) + cycle) % cycle;
+      autoplay.currentTime = (offset / AUTOPLAY_SPEED) * 1000;
+      // Qué tarjetas se ven (para el teclado y los lectores de pantalla), cuatro veces por segundo.
+      hiddenTimer = window.setInterval(() => {
+        if (autoplay) updateHidden(translationFor(autoplayPosition(autoplay)));
+      }, 250);
+      return true;
+    };
+
     const measure = () => {
+      stopAutoplay();
       const oldStep = stepRef.current;
       cardWidth = firstCard.getBoundingClientRect().width;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
@@ -99,11 +152,14 @@ export function ProjectCarousel() {
       if (oldStep) positionRef.current *= stepRef.current / oldStep;
       navigationRef.current = null;
       paint();
+      start();
     };
     const updateMotion = () => {
       reducedMotionRef.current = motionQuery.matches;
+      stopAutoplay();
       navigationRef.current = null;
       previousTime = 0;
+      start();
     };
     const updateVisibility = () => {
       previousTime = 0;
@@ -112,14 +168,21 @@ export function ProjectCarousel() {
     const onWheel = (event: WheelEvent) => {
       if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || event.ctrlKey) return;
       event.preventDefault();
+      postponeAutoplay();
       navigationRef.current = null;
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewportWidth : 1;
       positionRef.current += event.deltaX * unit;
-      postponeAutoplay();
       paint();
     };
 
+    // El bucle de cuadros solo corre mientras hay un movimiento a mano (arrastre, flechas).
+    // Fuera de pantalla, con la pestaña oculta o con movimiento reducido no corre nada.
+    const start = () => {
+      window.clearTimeout(wakeTimer);
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
     const tick = (time: number) => {
+      frame = 0;
       // Avoid catching up with a jump after a sleeping/background tab.
       const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
       previousTime = time;
@@ -129,19 +192,36 @@ export function ProjectCarousel() {
         positionRef.current = navigation.from + navigation.distance * (1 - (1 - progress) ** 3);
         if (progress === 1) navigationRef.current = null;
         paint();
-      } else if (
+      }
+      const canAutoplay =
         inView && !document.hidden && !reducedMotionRef.current &&
         !hoveredRef.current && !keyboardFocusRef.current && !dragRef.current && !touchRef.current &&
-        time >= resumeAtRef.current
-      ) {
+        !navigationRef.current;
+      if (!canAutoplay) stopAutoplay();
+      else if (time >= resumeAtRef.current && !autoplay && !startAutoplay()) {
+        // Navegadores sin Web Animations: avance cuadro a cuadro como antes.
+        fallbackAutoplay = true;
         positionRef.current += AUTOPLAY_SPEED * elapsed / 1000;
         paint();
       }
-      if (!navigationRef.current && stepRef.current) {
+      if (!navigationRef.current && !autoplay && stepRef.current) {
         const cycle = stepRef.current * count;
         positionRef.current = ((positionRef.current % cycle) + cycle) % cycle;
       }
-      frame = requestAnimationFrame(tick);
+      if (navigationRef.current || dragRef.current || touchRef.current || fallbackAutoplay) {
+        start();
+      } else {
+        previousTime = 0;
+        // Esperando para reanudar el avance automático: un temporizador, no un cuadro por frame.
+        if (canAutoplay && !autoplay) {
+          wakeTimer = window.setTimeout(start, Math.max(0, resumeAtRef.current - performance.now()) + 20);
+        }
+      }
+    };
+    startRef.current = start;
+    pauseRef.current = () => {
+      stopAutoplay();
+      start();
     };
 
     measure();
@@ -152,15 +232,24 @@ export function ProjectCarousel() {
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
       previousTime = 0;
+      if (!inView) stopAutoplay();
+      start();
     });
     visibilityObserver.observe(viewport);
     motionQuery.addEventListener("change", updateMotion);
     document.addEventListener("visibilitychange", updateVisibility);
     viewport.addEventListener("wheel", onWheel, { passive: false });
-    frame = requestAnimationFrame(tick);
+    start();
 
     return () => {
       cancelAnimationFrame(frame);
+      frame = 0;
+      window.clearTimeout(wakeTimer);
+      window.clearInterval(hiddenTimer);
+      autoplay?.cancel();
+      autoplay = null;
+      startRef.current = () => {};
+      pauseRef.current = () => {};
       resizeObserver.disconnect();
       visibilityObserver.disconnect();
       motionQuery.removeEventListener("change", updateMotion);
@@ -182,6 +271,7 @@ export function ProjectCarousel() {
         distance: direction * stepRef.current,
         startedAt: performance.now(),
       };
+      startRef.current();
     }
   }, [postponeAutoplay]);
 
@@ -237,7 +327,8 @@ export function ProjectCarousel() {
       state.moved = true;
       setDragging(true);
     }
-    event.preventDefault();
+    // Sin preventDefault: React escucha touchmove como pasivo (daría error en consola) y
+    // touch-action: pan-y ya impide que el navegador desplace en horizontal.
     positionRef.current -= touch.clientX - state.lastX;
     state.lastX = touch.clientX;
     paintRef.current();
@@ -265,6 +356,7 @@ export function ProjectCarousel() {
         paintRef.current();
       } else if (Math.abs(distance) > 1) {
         navigationRef.current = { from: positionRef.current, distance, startedAt: performance.now() };
+        startRef.current();
       }
     }
   };
@@ -320,6 +412,7 @@ export function ProjectCarousel() {
             distance,
             startedAt: performance.now(),
           };
+          startRef.current();
         }
       }
     }
@@ -332,7 +425,10 @@ export function ProjectCarousel() {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onPointerEnter={(event) => {
-        if (event.pointerType !== "touch") hoveredRef.current = true;
+        if (event.pointerType !== "touch") {
+          hoveredRef.current = true;
+          pauseRef.current();
+        }
       }}
       onPointerLeave={(event) => {
         hoveredRef.current = false;
@@ -402,7 +498,7 @@ export function ProjectCarousel() {
             type="button"
             onClick={() => move(-1)}
             aria-label={t.projects.prevAria}
-            className="grid size-10 place-items-center rounded-full bg-white/5 text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/10"
+            className="tap-area grid size-10 place-items-center rounded-full bg-white/5 text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/10"
           >
             <IconArrowLeft className="size-4" />
           </button>
@@ -410,7 +506,7 @@ export function ProjectCarousel() {
             type="button"
             onClick={() => move(1)}
             aria-label={t.projects.nextAria}
-            className="grid size-10 place-items-center rounded-full bg-white/5 text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/10"
+            className="tap-area grid size-10 place-items-center rounded-full bg-white/5 text-white ring-1 ring-inset ring-white/10 transition-colors hover:bg-white/10"
           >
             <IconArrowRight className="size-4" />
           </button>
