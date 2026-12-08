@@ -104,6 +104,19 @@
   to { transform: translate3d(2%, 1%, 0); }
 }
 
+/* Táctil: quietos en su primer cuadro para no repintar en cada cuadro (ver globals.css). */
+@media (pointer: coarse) {
+  .customCard::before,
+  .customPrice {
+    animation: none;
+    background-position: 0% 50%;
+  }
+
+  .customCard::after {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .customCard::before,
   .customCard::after,

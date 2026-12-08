@@ -163,6 +163,29 @@
   }
 }
 
+/* Pantallas táctiles (teléfonos y tablets): los degradados de marca se quedan quietos en su
+   primer cuadro. Cada animación de background-position o box-shadow obliga a repintar en el
+   hilo principal en cada cuadro; en un teléfono lento eso ocupaba más de la mitad del tiempo
+   y trababa los toques y el desplazamiento. En escritorio siguen animados. */
+@media (pointer: coarse) {
+  .bg-brand-gradient,
+  .text-brand-gradient,
+  .ring-brand-gradient {
+    animation: none;
+    background-position: 0% 50%;
+  }
+
+  .bg-aurora {
+    animation: none;
+    background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%;
+  }
+
+  [class*="animate-[glow-pulse"] {
+    animation: none;
+    box-shadow: 0 0 35px rgb(239 10 185 / 0.3);
+  }
+}
+
 /* Carrusel de proyectos */
 html {
   scroll-behavior: smooth;
