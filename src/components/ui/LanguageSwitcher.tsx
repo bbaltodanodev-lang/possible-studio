@@ -18,8 +18,10 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           type="button"
           onClick={() => setLang(locale)}
           aria-pressed={lang === locale}
+          // Códigos de idioma: el traductor de Google los cambiaba a «IS» / «IN».
+          translate="no"
           className={cn(
-            "rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide transition-colors",
+            "tap-area rounded-full px-3 py-1 text-xs pointer-coarse:min-w-11 font-bold uppercase tracking-wide transition-colors",
             lang === locale
               ? "bg-brand-gradient text-white"
               : "text-faint hover:text-strong",

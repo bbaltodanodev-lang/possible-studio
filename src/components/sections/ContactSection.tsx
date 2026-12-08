@@ -36,7 +36,7 @@ export function ContactSection() {
                     <span className="block text-xs font-medium uppercase tracking-wider text-faint">
                       {t.contact.email}
                     </span>
-                    <span translate="no" className="break-words text-[15px] font-semibold text-strong">{siteConfig.email}</span>
+                    <span translate="no" className="wrap-anywhere text-[15px] font-semibold text-strong">{siteConfig.email}</span>
                   </span>
                 </a>
               </li>

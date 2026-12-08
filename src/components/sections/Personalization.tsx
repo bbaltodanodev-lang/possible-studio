@@ -21,12 +21,12 @@ export function Personalization() {
             {t.personalization.items.map((item) => (
               <li
                 key={item.title}
-                className="flex items-center gap-3 rounded-xl border border-line bg-card px-4 py-3.5 shadow-soft"
+                className="flex min-w-0 items-center gap-3 rounded-xl border border-line bg-card px-4 py-3.5 shadow-soft"
               >
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-brand-tint text-brand-300">
                   <DynamicIcon name={item.icon} className="size-4.5" />
                 </span>
-                <span className="text-sm font-semibold text-strong">{item.title}</span>
+                <span className="min-w-0 text-sm font-semibold text-strong">{item.title}</span>
               </li>
             ))}
           </ul>

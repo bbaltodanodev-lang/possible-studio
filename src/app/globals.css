@@ -209,6 +209,9 @@ body {
   background-color: var(--color-page);
   color: var(--color-body);
   font-family: var(--font-sans);
+  /* Una palabra más larga que su caja (p. ej. con el traductor de Google) parte la línea en
+     vez de salirse o ensanchar la página en un teléfono de 320 px. */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
