@@ -69,7 +69,7 @@ export function SupportService() {
             </article>
           ))}
         </div>
-        <p className="mt-5 text-xs font-semibold leading-relaxed text-amber-300">
+        <p className="mt-5 text-sm font-semibold leading-relaxed text-amber-300 sm:text-xs">
           {content.warning}
         </p>
       </div>
