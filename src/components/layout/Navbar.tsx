@@ -36,26 +36,18 @@ export function Navbar() {
   const [spy, setSpy] = useState<SpyKey>("home");
   const servicesRef = useRef<HTMLLIElement>(null);
 
-  const headerRef = useRef<HTMLElement>(null);
-
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") setIsOpen(false);
-    };
-    // Tocar fuera del encabezado cierra el menú.
-    const onPointerDown = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setIsOpen(false);
     };
     // Con el menú abierto el fondo no se desplaza (también en iPhone).
     const root = document.documentElement;
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
-    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.removeEventListener("pointerdown", onPointerDown);
       root.style.overflow = previousOverflow;
     };
   }, [isOpen]);
@@ -118,7 +110,13 @@ export function Navbar() {
   ];
 
   return (
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
+    <>
+      {isOpen && (
+        // Tocar fuera del menú lo cierra. Es una capa transparente debajo del encabezado para que
+        // ese toque no llegue también al enlace o botón de la página que está detrás.
+        <div aria-hidden="true" className="fixed inset-0 z-40 touch-none lg:hidden" onClick={() => setIsOpen(false)} />
+      )}
+    <header className="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
       <nav
         aria-label="Principal"
         className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10"
@@ -249,7 +247,9 @@ export function Navbar() {
       <div
         id="menu-movil"
         className={cn(
-          "overflow-hidden border-line transition-[max-height,opacity,visibility] duration-200 ease-out lg:hidden",
+          // Encima de la página (absolute) y no dentro del flujo: si empujara el contenido, el
+          // navegador corregía el desplazamiento y al cerrar el menú la página saltaba ~430 px.
+          "absolute inset-x-0 top-full overflow-hidden border-line transition-[max-height,opacity,visibility] duration-200 ease-out lg:hidden",
           // Abierto: alto de la pantalla menos el encabezado, con desplazamiento propio, para que
           // ningún enlace quede cortado. Cerrado: invisible, así no recibe foco ni toques.
           isOpen
@@ -345,5 +345,6 @@ export function Navbar() {
         </ul>
       </div>
     </header>
+    </>
   );
 }
