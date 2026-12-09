@@ -46,11 +46,25 @@ export function Navbar() {
     const previousOverflow = root.style.overflow;
     root.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
+    // Al girar una tablet (o agrandar la ventana) a escritorio el menú y su botón se ocultan:
+    // se cierra para no dejar la página sin poder desplazarse.
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const onDesktop = () => {
+      if (desktop.matches) setIsOpen(false);
+    };
+    desktop.addEventListener("change", onDesktop);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", onDesktop);
       root.style.overflow = previousOverflow;
     };
   }, [isOpen]);
+
+  // Atrás/adelante del navegador con el menú abierto: la página cambia y el menú se cierra.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setIsOpen(false));
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setSpy(getCurrentSpy());
