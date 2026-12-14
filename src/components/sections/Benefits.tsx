@@ -21,12 +21,12 @@ export function Benefits() {
           {t.benefits.items.map((benefit) => (
             <li
               key={benefit.title}
-              className="flex items-start gap-4 rounded-card border border-line bg-card p-6 shadow-soft"
+              className="flex min-w-0 items-start gap-4 rounded-card border border-line bg-card p-6 shadow-soft"
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-300">
                 <DynamicIcon name={benefit.icon} className="size-5" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <h3 className="text-[15px] font-semibold text-strong">{benefit.title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-faint">{benefit.description}</p>
               </div>

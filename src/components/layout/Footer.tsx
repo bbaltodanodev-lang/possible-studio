@@ -107,7 +107,7 @@ export function Footer() {
                   <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-tint text-brand-300 transition-colors group-hover:bg-brand-tint-strong">
                     <IconMail className="size-4" />
                   </span>
-                  <span translate="no" className="min-w-0 break-words pt-2">{siteConfig.email}</span>
+                  <span translate="no" className="min-w-0 wrap-anywhere pt-2">{siteConfig.email}</span>
                 </a>
               </li>
 
