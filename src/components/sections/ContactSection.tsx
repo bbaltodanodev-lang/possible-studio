@@ -36,7 +36,10 @@ export function ContactSection() {
                     <span className="block text-xs font-medium uppercase tracking-wider text-faint">
                       {t.contact.email}
                     </span>
-                    <span translate="no" className="wrap-anywhere text-[15px] font-semibold text-strong">{siteConfig.email}</span>
+                    <span translate="no" className="wrap-anywhere text-[15px] font-semibold text-strong">
+                      {/* En un teléfono el correo no cabe en una línea: se parte antes de la @ y no a media palabra. */}
+                      {siteConfig.email.split("@")[0]}<wbr />@{siteConfig.email.split("@")[1]}
+                    </span>
                   </span>
                 </a>
               </li>

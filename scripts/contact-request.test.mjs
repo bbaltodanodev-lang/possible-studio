@@ -85,3 +85,10 @@ test("large text (200 %) can wrap: no heading or paragraph is forced onto one li
     }
   }
 });
+
+test("on a phone the contact email wraps before the @, not in the middle of a word", async () => {
+  // With wrap-anywhere alone it showed "contact.possible.cr@gmail.c" / "om" at 390 px.
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../src/components/sections/ContactSection.tsx", import.meta.url), "utf8");
+  assert.match(source, /<wbr \/>@\{siteConfig\.email\.split\("@"\)\[1\]\}/);
+});
