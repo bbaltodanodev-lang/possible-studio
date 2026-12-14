@@ -28,7 +28,7 @@ export function SolutionsSection() {
           <p className="mt-4 text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {t.solutions.titleTop}
           </p>
-          <p className="mt-2 text-pretty text-3xl font-bold tracking-tight text-slate-300 sm:text-4xl lg:whitespace-nowrap lg:in-[.translated-ltr]:whitespace-normal">
+          <p className="mt-2 text-pretty text-3xl font-bold tracking-tight text-slate-300 sm:text-4xl">
             <span className="tracking-wide">{t.solutions.titleBottom}</span>
           </p>
           <p className="mx-auto mt-4 max-w-2xl text-pretty text-base leading-relaxed text-slate-300 sm:text-lg">

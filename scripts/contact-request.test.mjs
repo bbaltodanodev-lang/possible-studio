@@ -71,3 +71,17 @@ test("form errors are codes, so they follow the language switch", () => {
   assert.equal(contactErrorText(english, undefined), undefined);
   assert.deepEqual(validateContactForm({ name: "Ana", email: "ana@example.com", message: "Hola" }, true), {});
 });
+
+test("large text (200 %) can wrap: no heading or paragraph is forced onto one line", async () => {
+  // A one-line title (whitespace-nowrap) did not fit with the text at 200 % and the home page
+  // scrolled sideways about 430 px on desktop and tablet in landscape.
+  const { readdir, readFile } = await import("node:fs/promises");
+  const dir = new URL("../src/components/sections/", import.meta.url);
+  for (const file of await readdir(dir)) {
+    if (!file.endsWith(".tsx")) continue;
+    const source = await readFile(new URL(file, dir), "utf8");
+    for (const match of source.matchAll(/<(h[1-6]|p)\b[^>]*className="([^"]*)"/g)) {
+      assert.ok(!/whitespace-nowrap/.test(match[2]), `${file}: <${match[1]}> with whitespace-nowrap`);
+    }
+  }
+});
