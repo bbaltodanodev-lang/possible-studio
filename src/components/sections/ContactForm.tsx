@@ -7,6 +7,8 @@ import { siteConfig } from "@/data/site";
 import { buildWhatsAppLink } from "@/lib/utils";
 import { IconCheckCircle } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
+import { contactErrorText, validateContactForm } from "@/lib/contact-validation";
+import type { ContactFieldErrors } from "@/lib/contact-validation";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -30,8 +32,6 @@ const initialState: FormState = {
   website: "",
 };
 
-type FieldErrors = Partial<Record<"name" | "email" | "message" | "privacy", string>>;
-
 const inputClasses =
   "w-full rounded-xl border border-line bg-card-strong px-4 py-3 text-base text-strong placeholder:text-faint transition-colors focus:border-brand-400 focus:outline-none";
 
@@ -48,7 +48,10 @@ export function ContactForm() {
   const legal = privacyUi[lang];
   const [consent, setConsent] = useState(false);
   const [form, setForm] = useState<FormState>(initialState);
-  const [errors, setErrors] = useState<FieldErrors>({});
+  // Códigos de error, no textos: así el error cambia de idioma con el resto de la página.
+  const [errors, setErrors] = useState<ContactFieldErrors>({});
+  const errorText = (field: keyof ContactFieldErrors) =>
+    contactErrorText({ ...t.contact.form, errorPrivacy: legal.error }, errors[field]);
   const [status, setStatus] = useState<Status>("idle");
   // Momento en que el formulario quedó disponible: el servidor rechaza envíos instantáneos (bots).
   const readyAtRef = useRef(0);
@@ -58,19 +61,6 @@ export function ContactForm() {
 
   const endpoint =
     "/api/contact";
-
-  const validateForm = (formData: FormState): FieldErrors => {
-    const errs: FieldErrors = {};
-    if (!formData.name.trim()) errs.name = t.contact.form.errorName;
-    if (!formData.email.trim()) {
-      errs.email = t.contact.form.errorEmailEmpty;
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errs.email = t.contact.form.errorEmailInvalid;
-    }
-    if (!formData.message.trim()) errs.message = t.contact.form.errorMessage;
-    if (!consent) errs.privacy = legal.error;
-    return errs;
-  };
 
   const update = (field: keyof FormState, value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }));
@@ -89,7 +79,7 @@ export function ContactForm() {
       return;
     }
 
-    const validationErrors = validateForm(form);
+    const validationErrors = validateContactForm(form, consent);
     if (Object.values(validationErrors).some(Boolean)) {
       setErrors(validationErrors);
       setStatus("idle");
@@ -202,7 +192,7 @@ export function ContactForm() {
             className={cn(inputClasses, errors.name && "border-rose-500/60")}
             placeholder={t.contact.form.namePlaceholder}
           />
-          {errors.name ? <FieldError id="error-nombre" message={errors.name} /> : null}
+          {errors.name ? <FieldError id="error-nombre" message={errorText("name")} /> : null}
         </div>
 
         <div>
@@ -240,7 +230,7 @@ export function ContactForm() {
             className={cn(inputClasses, errors.email && "border-rose-500/60")}
             placeholder={t.contact.form.emailPlaceholder}
           />
-          {errors.email ? <FieldError id="error-email" message={errors.email} /> : null}
+          {errors.email ? <FieldError id="error-email" message={errorText("email")} /> : null}
         </div>
 
         <div>
@@ -295,7 +285,7 @@ export function ContactForm() {
           className={cn(inputClasses, "resize-none", errors.message && "border-rose-500/60")}
           placeholder={t.contact.form.messagePlaceholder}
         />
-        {errors.message ? <FieldError id="error-mensaje" message={errors.message} /> : null}
+        {errors.message ? <FieldError id="error-mensaje" message={errorText("message")} /> : null}
       </div>
 
       <div className="hidden" aria-hidden="true">
@@ -321,7 +311,7 @@ export function ContactForm() {
           <input id="contact-privacy" type="checkbox" required checked={consent} aria-invalid={Boolean(errors.privacy)} aria-describedby={errors.privacy ? "error-privacy" : undefined} onChange={(event) => { setConsent(event.target.checked); setErrors((prev) => ({ ...prev, privacy: undefined })); }} className="mt-1 size-4 shrink-0 accent-brand-400 pointer-coarse:mt-0 pointer-coarse:size-6" />
           <span><span>{legal.consent}</span> <a href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-brand-300 underline">{legal.privacy}</a>.</span>
         </label>
-        {errors.privacy && <FieldError id="error-privacy" message={errors.privacy} />}
+        {errors.privacy && <FieldError id="error-privacy" message={errorText("privacy")} />}
         <p><span>{legal.quote}</span> <a href="/terminos" className="text-brand-300 underline">{legal.terms}</a>.</p>
       </div>
       <button

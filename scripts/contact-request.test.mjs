@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readContactRequest } from "../src/lib/contact-request.ts";
 import { checkContactRateLimit } from "../src/lib/rate-limit.ts";
+import { contactErrorText, validateContactForm } from "../src/lib/contact-validation.ts";
+import { es } from "../src/i18n/es.ts";
+import { en } from "../src/i18n/en.ts";
 
 const valid = { name: "Ana", email: "ana@example.com", message: "Consulta sobre una página web.", company: "", phone: "", service: "web", website: "", privacyConsent: true, privacyVersion: "2026-10-03", fillMs: 8000 };
 function request(body, headers = {}) {
@@ -54,3 +57,17 @@ for (const [label, body, headers, status] of [
     await assert.rejects(readContactRequest(request(body, headers)), (error) => error.status === status);
   });
 }
+
+test("form errors are codes, so they follow the language switch", () => {
+  const errors = validateContactForm({ name: " ", email: "malo@", message: "" }, false);
+  assert.deepEqual(errors, { name: "errorName", email: "errorEmailInvalid", message: "errorMessage", privacy: "errorPrivacy" });
+  // Same errors, read after switching ES -> EN: the text must be English.
+  const english = { ...en.contact.form, errorPrivacy: "privacy-en" };
+  const spanish = { ...es.contact.form, errorPrivacy: "privacy-es" };
+  assert.equal(contactErrorText(english, errors.name), en.contact.form.errorName);
+  assert.equal(contactErrorText(spanish, errors.name), es.contact.form.errorName);
+  assert.notEqual(en.contact.form.errorName, es.contact.form.errorName);
+  assert.equal(contactErrorText(english, errors.privacy), "privacy-en");
+  assert.equal(contactErrorText(english, undefined), undefined);
+  assert.deepEqual(validateContactForm({ name: "Ana", email: "ana@example.com", message: "Hola" }, true), {});
+});
