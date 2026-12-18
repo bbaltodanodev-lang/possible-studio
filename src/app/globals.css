@@ -266,3 +266,26 @@ summary,
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Fondo cuadriculado de prueba: malla fina tipo "tejido del espacio-tiempo", estática y vectorial
+   (public/fondo-espacio-tiempo.svg), fija detrás del contenido y desvanecida hacia los bordes.
+   Para volver al negro liso: git revert del commit "Studio: fondo cuadriculado de prueba" (docs/seo.md). */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  pointer-events: none;
+  background: url("/fondo-espacio-tiempo.svg") center / cover no-repeat;
+  -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Las secciones de página dejan ver la malla; las tarjetas, el menú y el pie siguen opacos. */
+main :is(main, section, article):is(.bg-black, .bg-page, .bg-surface) {
+  background-color: transparent;
+}
