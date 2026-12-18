@@ -8,7 +8,7 @@ import { IconMail, IconWhatsApp, IconMapPin, IconClock } from "@/components/ui/I
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppLink } from "@/lib/utils";
 
-export function ContactSection() {
+export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
   const { t } = useLanguage();
   const hasWhatsApp = Boolean(siteConfig.whatsappNumber);
 
@@ -21,6 +21,7 @@ export function ContactSection() {
               eyebrow={t.contact.eyebrow}
               title={t.contact.title}
               description={t.contact.description}
+              titleAs={titleAs}
             />
 
             <ul className="mt-8 space-y-4">

@@ -189,14 +189,14 @@ export function servicePageSchema(path: keyof typeof servicePageSeo) {
   };
 }
 
-/** Páginas legales: WebPage + migas de pan. */
-export function legalPageSchema({ title, description, path }: { title: string; description: string; path: string }) {
+/** Páginas legales y de sección: WebPage (o el subtipo indicado) + migas de pan solo en JSON-LD. */
+export function legalPageSchema({ title, description, path, pageType = "WebPage" }: { title: string; description: string; path: string; pageType?: string }) {
   const url = `${siteConfig.url}${path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebPage", "@id": url, url, name: title, description,
+        "@type": pageType, "@id": url, url, name: title, description,
         inLanguage: "es-CR",
         isPartOf: { "@id": websiteId },
         publisher: { "@id": organizationId },

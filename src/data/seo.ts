@@ -41,19 +41,37 @@ export const servicePageSeo = {
   }
 } as const;
 
+/** Páginas propias de las secciones de la portada (mismo contenido, URL indexable). */
+export const sectionPageSeo = {
+  proyectos: {
+    title: "Proyectos web y sistemas en Costa Rica",
+    description: "Proyectos reales de Possible Studio: páginas web, sistemas, POS y apps para negocios en Costa Rica. Mira ejemplos de nuestro trabajo y cotiza el tuyo.",
+    schemaType: "CollectionPage",
+  },
+  contacto: {
+    title: "Contacto y cotizaciones en Costa Rica",
+    description: "Contacta a Possible Studio por WhatsApp o correo y cotiza tu página web, sistema, CRM, POS o app móvil en Costa Rica. Respuesta directa y sin compromiso.",
+    schemaType: "ContactPage",
+  },
+} as const;
+
 /**
  * Fecha real del último cambio de contenido de cada ruta (AAAA-MM-DD).
  * Actualízala cuando cambie el contenido de la página: se publica como lastmod en el sitemap.
  */
 export const pageLastModified = {
-  "/": "2026-11-30",
-  "/paginas-web": "2026-10-03",
-  "/sistemas": "2026-10-03",
-  "/pos": "2026-10-03",
-  "/soporte": "2026-10-03",
-  "/crm": "2026-10-18",
-  "/automatizacion-whatsapp": "2026-10-18",
-  "/apps-moviles": "2026-10-18",
+  "/": "2026-12-18",
+  "/paginas-web": "2026-12-18",
+  "/sistemas": "2026-12-18",
+  "/pos": "2026-12-18",
+  "/soporte": "2026-12-18",
+  "/crm": "2026-12-18",
+  "/automatizacion-whatsapp": "2026-12-18",
+  "/apps-moviles": "2026-12-18",
+  "/proyectos": "2026-12-18",
+  "/contacto": "2026-12-18",
+  "/privacidad": "2026-12-18",
+  "/terminos": "2026-12-18",
 } as const;
 
 /** Clave pública de IndexNow; el mismo valor está en public/<clave>.txt. */
