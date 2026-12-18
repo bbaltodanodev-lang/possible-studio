@@ -8,6 +8,7 @@ import { DynamicIcon } from "@/components/ui/Icons";
 import { WebPricing } from "@/components/sections/WebPricing";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ServiceDetails } from "@/components/sections/ServiceDetails";
 
 export default function PaginasWebPage() {
   const { t } = useLanguage();
@@ -110,6 +111,7 @@ export default function PaginasWebPage() {
       </section>
 
       <WebPricing />
+      <ServiceDetails slug="paginas-web" />
       <FinalCta />
       <ContactSection />
     </>

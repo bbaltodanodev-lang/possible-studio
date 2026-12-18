@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { pageMetadata, servicePageSchema, jsonLdScript } from "@/lib/seo";
 import { servicePageSeo } from "@/data/seo";
+import { serviceDetails } from "@/data/service-details";
 
 const { title, description } = servicePageSeo["soporte"];
 
-export const metadata: Metadata = pageMetadata({ title, description, path: "/soporte" });
+const { keyword, secondaryKeywords } = serviceDetails["soporte"];
+
+export const metadata: Metadata = pageMetadata({ title, description, path: "/soporte", keywords: [keyword, ...secondaryKeywords] });
 
 export default function ServiceLayout({ children }: { children: React.ReactNode }) {
   return (

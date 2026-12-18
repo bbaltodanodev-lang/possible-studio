@@ -54,8 +54,8 @@ export const siteConfig = {
   ],
   /** Web de la marca Possible (Possible CR), de la que este estudio forma parte. */
   // Mismo @id que el JSON-LD de possible-cr.vercel.app, para que Google una las dos organizaciones.
-  parentSite: { name: "Possible", alternateName: ["Possible CR"], url: "https://possible-cr.vercel.app/", id: "https://possible-cr.vercel.app/#organization" },
-  /** App de Possible Voice: mismo @id que el JSON-LD de su web. */
+  parentSite: { name: "Possible CR", alternateName: ["Possible", "possible.cr"], url: "https://possible-cr.vercel.app/", id: "https://possible-cr.vercel.app/#organization" },
+  /** Possible Voice (otra web de Possible CR, no de Studio): mismo @id que el JSON-LD de su web. */
   voiceApp: { name: "Possible Voice", url: "https://possiblevoice-app.vercel.app/", id: "https://possiblevoice-app.vercel.app/#organization" },
 } as const;
 

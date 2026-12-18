@@ -47,11 +47,13 @@ export const sectionPageSeo = {
     title: "Proyectos web y sistemas en Costa Rica",
     description: "Proyectos reales de Possible Studio: páginas web, sistemas, POS y apps para negocios en Costa Rica. Mira ejemplos de nuestro trabajo y cotiza el tuyo.",
     schemaType: "CollectionPage",
+    keywords: ["proyectos de Possible Studio", "ejemplos de páginas web en Costa Rica", "portafolio de desarrollo web", "sistemas administrativos hechos en Costa Rica"],
   },
   contacto: {
     title: "Contacto y cotizaciones en Costa Rica",
     description: "Contacta a Possible Studio por WhatsApp o correo y cotiza tu página web, sistema, CRM, POS o app móvil en Costa Rica. Respuesta directa y sin compromiso.",
     schemaType: "ContactPage",
+    keywords: ["contacto Possible Studio", "cotizar página web en Costa Rica", "cotizar sistema o app", "WhatsApp Possible Studio"],
   },
 } as const;
 

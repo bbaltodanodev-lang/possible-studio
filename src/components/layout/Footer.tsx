@@ -25,8 +25,8 @@ export function Footer() {
   const navItems = [
     { label: t.nav.home, href: "/" },
     { label: t.nav.services, href: "/#soluciones" },
-    { label: t.nav.projects, href: "/#proyectos" },
-    { label: t.nav.contact, href: "/#contacto" },
+    { label: t.nav.projects, href: "/proyectos" },
+    { label: t.nav.contact, href: "/contacto" },
   ];
 
   const serviceItems = [

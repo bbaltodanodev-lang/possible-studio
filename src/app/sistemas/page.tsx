@@ -11,6 +11,7 @@ import { Benefits } from "@/components/sections/Benefits";
 import { SystemsPricing } from "@/components/sections/SystemsPricing";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ServiceDetails } from "@/components/sections/ServiceDetails";
 
 export default function SistemasPage() {
   const { t } = useLanguage();
@@ -115,6 +116,7 @@ export default function SistemasPage() {
       </section>
 
       <SystemsPricing />
+      <ServiceDetails slug="sistemas" />
       <FinalCta />
       <ContactSection />
     </>

@@ -29,7 +29,24 @@ export function GoogleAnalytics() {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
     script.dataset.ga4 = measurementId;
     document.head.appendChild(script);
+
+    // Eventos de conversión (solo con consentimiento, porque este componente solo se monta entonces):
+    // whatsapp_click, email_click, contact_click e instagram_click, con la URL del enlace y la página.
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!link || !window.gtag) return;
+      const href = link.getAttribute("href") ?? "";
+      const name = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href) ? "whatsapp_click"
+        : href.startsWith("mailto:") ? "email_click"
+        : /instagram\.com\//.test(href) ? "instagram_click"
+        : /^(\/contacto|\/?#contacto)$/.test(href) ? "contact_click"
+        : "";
+      if (name) window.gtag("event", name, { link_url: link.href, page_path: window.location.pathname });
+    };
+    document.addEventListener("click", onClick, { capture: true });
+
     return () => {
+      document.removeEventListener("click", onClick, { capture: true });
       script.remove();
       window.gtag = undefined;
       window.dataLayer = [];

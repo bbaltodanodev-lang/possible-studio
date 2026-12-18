@@ -7,6 +7,7 @@ import { DynamicIcon } from "@/components/ui/Icons";
 import { PlanTiers } from "@/components/sections/PlanTiers";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ServiceDetails } from "@/components/sections/ServiceDetails";
 import { extraServices } from "@/data/extra-services";
 import type { ExtraServiceSlug } from "@/data/extra-services";
 
@@ -24,7 +25,7 @@ export function ServiceLanding({ slug }: { slug: ExtraServiceSlug }) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gradient">{t.eyebrow}</p>
           <h1 className="mx-auto mt-4 max-w-4xl text-balance text-4xl font-black tracking-tight text-white sm:text-5xl">{t.title}</h1>
           <p className="mx-auto mt-6 max-w-3xl text-pretty text-base leading-relaxed text-body sm:text-lg">{t.description}</p>
-          <div className="mt-8"><Button href="/#contacto" size="lg"><span>{t.cta}</span><DynamicIcon name="arrowRight" className="size-4" /></Button></div>
+          <div className="mt-8"><Button href="#contacto" size="lg"><span>{t.cta}</span><DynamicIcon name="arrowRight" className="size-4" /></Button></div>
         </Container>
       </section>
       <section className="bg-surface py-20 sm:py-24">
@@ -47,6 +48,7 @@ export function ServiceLanding({ slug }: { slug: ExtraServiceSlug }) {
           <PlanTiers id={slug} tiers={t.tiers} labels={t.labels} />
         </Container>
       </section>
+      <ServiceDetails slug={slug} />
       <FinalCta />
       <ContactSection />
     </>

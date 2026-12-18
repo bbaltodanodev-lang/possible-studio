@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/i18n/provider";
+import type { Locale } from "@/i18n/dictionaries";
 import { Container } from "@/components/ui/Container";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ContactForm } from "./ContactForm";
@@ -8,8 +9,10 @@ import { IconMail, IconWhatsApp, IconMapPin, IconClock } from "@/components/ui/I
 import { siteConfig } from "@/data/site";
 import { buildWhatsAppLink } from "@/lib/utils";
 
-export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
-  const { t } = useLanguage();
+/** `pageCopy` reemplaza el título y la descripción de la portada cuando la sección es la página /contacto. */
+export function ContactSection({ titleAs = "h2", pageCopy }: { titleAs?: "h1" | "h2"; pageCopy?: Record<Locale, { title: string; description: string }> }) {
+  const { t, lang } = useLanguage();
+  const copy = pageCopy?.[lang];
   const hasWhatsApp = Boolean(siteConfig.whatsappNumber);
 
   return (
@@ -19,8 +22,8 @@ export function ContactSection({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
           <div>
             <SectionHeader
               eyebrow={t.contact.eyebrow}
-              title={t.contact.title}
-              description={t.contact.description}
+              title={copy?.title ?? t.contact.title}
+              description={copy?.description ?? t.contact.description}
               titleAs={titleAs}
             />
 

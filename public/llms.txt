@@ -1,0 +1,27 @@
+# Possible Studio
+
+> Possible Studio es el estudio de Possible CR que crea páginas web, sistemas web empresariales, sistemas POS, CRM a la medida, automatización de WhatsApp Business, apps móviles y soporte web para negocios en Costa Rica. Atiende en español e inglés a clientes de todo Costa Rica.
+
+Possible Studio forma parte de Possible CR (https://possible-cr.vercel.app/), el ecosistema de software de Possible hecho en Costa Rica. Otra web del mismo ecosistema es Possible Voice (https://possiblevoice-app.vercel.app/), una app de chat de voz; no es un servicio de Possible Studio.
+
+Contacto oficial: WhatsApp +506 6203 7705, correo contact.possible.cr@gmail.com, Instagram https://www.instagram.com/possible.cr/. No hay oficina física publicada.
+
+Los precios del sitio son de referencia en dólares (USD); el precio final y los plazos se fijan por escrito en la propuesta de cada proyecto.
+
+## Servicios
+
+- [Páginas web profesionales](https://possible-studio.vercel.app/paginas-web): landing pages y sitios completos, responsive y con SEO técnico. Desde $119.99.
+- [Sistemas web empresariales](https://possible-studio.vercel.app/sistemas): ventas, gastos, inventario, clientes, usuarios y reportes en un sistema web a la medida. Desde $349.99.
+- [Sistemas POS](https://possible-studio.vercel.app/pos): punto de venta con caja, inventario, reportes y usuarios por rol para comercios. Desde $299.99.
+- [CRM a la medida](https://possible-studio.vercel.app/crm): clientes, embudo de ventas, tareas y reportes por vendedor. Desde $119.99.
+- [Automatización de WhatsApp](https://possible-studio.vercel.app/automatizacion-whatsapp): respuestas automáticas, menús, catálogo y avisos con permiso usando la API oficial de WhatsApp Business. Desde $199.99.
+- [Apps móviles](https://possible-studio.vercel.app/apps-moviles): apps para Android y iPhone con reservas, pedidos, cuentas y notificaciones. Desde $299.99.
+- [Soporte y mantenimiento web](https://possible-studio.vercel.app/soporte): planes de $50 y $100 al mes para cambios, correcciones, rendimiento y SEO técnico.
+
+## Más páginas
+
+- [Inicio](https://possible-studio.vercel.app/): resumen de todos los servicios.
+- [Proyectos](https://possible-studio.vercel.app/proyectos): trabajos reales (sistemas administrativos, landing pages y sitios web).
+- [Contacto](https://possible-studio.vercel.app/contacto): WhatsApp, correo y formulario de cotización.
+- [Términos y condiciones](https://possible-studio.vercel.app/terminos)
+- [Política de privacidad](https://possible-studio.vercel.app/privacidad)

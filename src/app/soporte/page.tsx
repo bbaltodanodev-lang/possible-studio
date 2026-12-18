@@ -6,6 +6,7 @@ import { supportContent } from "@/data/support";
 import { useLanguage } from "@/i18n/provider";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { ServiceDetails } from "@/components/sections/ServiceDetails";
 
 export default function SupportPage() {
   const { lang } = useLanguage();
@@ -28,6 +29,7 @@ export default function SupportPage() {
           </p>
         </div>
         <SupportService />
+        <ServiceDetails slug="soporte" bare />
         <FinalCta />
         <ContactSection />
       </Container>
