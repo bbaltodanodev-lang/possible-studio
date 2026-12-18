@@ -24,8 +24,8 @@ export default function NotFound() {
         </Button>
       </div>
       <p className="mt-6 text-sm text-faint">
-        ¿Buscas nuestros servicios? <Link href="/#sistemas" className="font-semibold text-brand-300">Sistemas empresariales</Link>{" "}
-        o <Link href="/#paginas-web" className="font-semibold text-brand-300">páginas web</Link>.
+        ¿Buscas nuestros servicios? <Link href="/sistemas" className="font-semibold text-brand-300">Sistemas empresariales</Link>{" "}
+        o <Link href="/paginas-web" className="font-semibold text-brand-300">páginas web</Link>.
       </p>
     </Container>
   );

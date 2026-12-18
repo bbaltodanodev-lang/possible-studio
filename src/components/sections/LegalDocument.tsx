@@ -23,20 +23,6 @@ export function LegalDocument({ documentKey }: LegalDocumentProps) {
   return (
     <article className="bg-page pb-20 pt-12 sm:pb-24 sm:pt-16">
       <Container>
-        <nav aria-label={lang === "es" ? "Migas de pan" : "Breadcrumb"} className="mb-8">
-          <ol className="flex flex-wrap items-center gap-2 text-xs text-faint">
-            <li>
-              <Link href="/" className="tap-area rounded transition-colors hover:text-brand-200">
-                {t.nav.home}
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li className="font-medium text-body" aria-current="page">
-              {doc.title}
-            </li>
-          </ol>
-        </nav>
-
         <header className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-gradient">
             {doc.eyebrow}
